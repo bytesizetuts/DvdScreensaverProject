@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://mhdd6tq71qjt"]
+
+[ext_resource type="Texture2D" uid="uid://c4h8jjlv1l7kd" path="res://godotdvdlogo.png" id="1_uduk5"]
+[ext_resource type="Script" uid="uid://ci1xkiqlsqjy4" path="res://dvdlogo.gd" id="1_wn3rf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uduk5"]
+size = Vector2(146, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn3rf"]
+size = Vector2(20, 662)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyegy"]
+size = Vector2(20, 1158)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(564, 307)
+script = ExtResource("1_wn3rf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+modulate = Color(0.51666665, 0.5, 1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_uduk5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+visible = false
+shape = SubResource("RectangleShape2D_uduk5")
+
+[node name="Wall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(0, 321)
+shape = SubResource("RectangleShape2D_wn3rf")
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+position = Vector2(1148, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2"]
+position = Vector2(0, 321)
+shape = SubResource("RectangleShape2D_wn3rf")
+
+[node name="Wall3" type="StaticBody2D" parent="."]
+position = Vector2(1148, 0)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall3"]
+position = Vector2(0, 569)
+shape = SubResource("RectangleShape2D_vyegy")
+
+[node name="Wall4" type="StaticBody2D" parent="."]
+position = Vector2(1148, 646)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall4"]
+position = Vector2(0, 569)
+shape = SubResource("RectangleShape2D_vyegy")
